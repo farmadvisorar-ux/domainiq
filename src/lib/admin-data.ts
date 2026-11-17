@@ -1,5 +1,6 @@
 import { getPool } from './db';
 import { SEED_USERS } from './seed-users';
+import { getCapturedLeads, type CapturedLead } from './leads-store';
 
 export interface AdminUser {
     id: number;
@@ -779,12 +780,14 @@ export async function getLivePushFeed(): Promise<{
     timestamp: string;
     stats: AdminStats;
     recentUsers: AdminUser[];
+    capturedLeads: CapturedLead[];
     activeAdBoxes: AdSlotData[];
     adOrders: AdPurchaseData[];
 }> {
-    const [stats, users, slots, purchases] = await Promise.all([
+    const [stats, users, leads, slots, purchases] = await Promise.all([
         getAdminStats(),
         getAdminUsers(),
+        getCapturedLeads(),
         getAdSlots(),
         getAdPurchases(),
     ]);
@@ -793,6 +796,7 @@ export async function getLivePushFeed(): Promise<{
         timestamp: new Date().toISOString(),
         stats,
         recentUsers: users.slice(0, 20),
+        capturedLeads: leads.slice(0, 100),
         activeAdBoxes: slots,
         adOrders: purchases,
     };

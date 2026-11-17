@@ -11,7 +11,7 @@
       <span class="logo-badge">DV</span>
       <span class="logo-text">DomainVoodoo</span>
     </div>
-    <span class="version-tag">v1.0</span>
+    <span class="version-tag">v1.1</span>
   </div>
 
   <div class="container">
@@ -34,39 +34,74 @@
       </div>
 
       <div class="price-hero">
+        <div class="price-label">Estimated Fair Market Value</div>
         <div class="price-val" id="resPrice">$0</div>
         <div class="price-range" id="resRange">Range: $0 – $0</div>
       </div>
 
-      <div class="channel-grid">
-        <div class="channel-card">
-          <span class="channel-label">48h Liquidation</span>
-          <span class="channel-val" id="resLiquidation">$0</span>
-        </div>
-        <div class="channel-card highlight">
-          <span class="channel-label">Retail BIN</span>
-          <span class="channel-val" id="resBin">$0</span>
-        </div>
-        <div class="channel-card">
-          <span class="channel-label">24mo Lease</span>
-          <span class="channel-val" id="resLease">$0/mo</span>
+      <!-- Seamless One-Time Email Unlock Card -->
+      <div id="emailGateCard" class="email-gate hidden">
+        <div class="email-gate-title">📩 Unlock Wholesale Floor, BIN &amp; UDRP Radar</div>
+        <p class="email-gate-sub">One-time free unlock — reveals full liquidity channels &amp; emails your report.</p>
+        <form id="emailCaptureForm" class="email-form">
+          <input
+            type="email"
+            id="leadEmailInput"
+            placeholder="you@company.com"
+            autocomplete="email"
+            required
+          />
+          <button type="submit" id="leadSubmitBtn" class="btn-unlock">Unlock →</button>
+        </form>
+        <div id="emailError" class="email-error hidden"></div>
+        <div class="email-gate-footer">
+          <span>Free forever • Zero spam</span>
+          <button type="button" id="skipEmailBtn" class="link-btn">Skip for now</button>
         </div>
       </div>
 
-      <div class="risk-row">
-        <span class="risk-label">⚖️ UDRP Trademark:</span>
-        <span class="risk-val" id="resTrademark">Clean</span>
+      <!-- Pro Channel Matrix & UDRP Risk -->
+      <div id="proMetricsWrap" class="pro-metrics">
+        <div class="channel-grid">
+          <div class="channel-card">
+            <span class="channel-label">48h Liquidation</span>
+            <span class="channel-val" id="resLiquidation">$0</span>
+          </div>
+          <div class="channel-card highlight">
+            <span class="channel-label">Retail BIN</span>
+            <span class="channel-val" id="resBin">$0</span>
+          </div>
+          <div class="channel-card">
+            <span class="channel-label">24mo Lease</span>
+            <span class="channel-val" id="resLease">$0/mo</span>
+          </div>
+        </div>
+
+        <div class="risk-row">
+          <span class="risk-label">⚖️ UDRP Trademark:</span>
+          <span class="risk-val" id="resTrademark">Clean</span>
+        </div>
+
+        <a id="fullReportBtn" href="#" target="_blank" rel="noopener" class="btn-full-report">
+          View Full Due Diligence &amp; Radar Report ↗
+        </a>
       </div>
 
-      <a id="fullReportBtn" href="#" target="_blank" class="btn-full-report">
-        View Full Due Diligence &amp; Radar Report ↗
-      </a>
+      <!-- Synced Returning User Bar -->
+      <div id="syncedBar" class="synced-bar hidden">
+        <div class="synced-info">
+          <span class="synced-dot"></span>
+          <span class="synced-text" id="syncedEmailDisplay"></span>
+          <button type="button" id="changeEmailBtn" class="link-btn">Change</button>
+        </div>
+        <button type="button" id="emailReportBtn" class="btn-email-report">📩 Email Report</button>
+      </div>
     </div>
 
     <div class="popup-footer">
       <a href="https://prstuvw.xyz/extension/support" target="_blank" rel="noopener">Support &amp; FAQ</a>
       <span class="sep">&bull;</span>
-      <a href="https://prstuvw.xyz" target="_blank" rel="noopener">DomainVoodoo.com &rarr;</a>
+      <a href="https://prstuvw.xyz" target="_blank" rel="noopener">DomainVoodoo Terminal &rarr;</a>
     </div>
   </div>
 

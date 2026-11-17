@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "DomainVoodoo — Instant Domain Valuation",
-  "version": "1.0.0",
-  "description": "Instant algorithmic domain valuation, multi-channel pricing, and UDRP legal risk scanning on any website.",
+  "version": "1.1.0",
+  "description": "Instant algorithmic domain valuation, multi-channel pricing, UDRP legal risk scanning, and 1-click appraisal reports on any website.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

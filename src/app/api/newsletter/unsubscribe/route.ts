@@ -10,10 +10,22 @@ export async function GET(req: NextRequest) {
     }
 
     try {
-        const { rowCount } = await getPool().query(
-            `UPDATE newsletter_subscribers SET unsubscribed_at = now() WHERE unsubscribe_token = $1 AND unsubscribed_at IS NULL`,
+        const pool = getPool();
+        const { rows, rowCount } = await pool.query<{ email: string }>(
+            `UPDATE newsletter_subscribers SET unsubscribed_at = now()
+             WHERE unsubscribe_token = $1 AND unsubscribed_at IS NULL
+             RETURNING email`,
             [token],
         );
+
+        if (rows[0]?.email) {
+            await pool
+                .query(`UPDATE captured_leads SET status = 'unsubscribed', updated_at = now() WHERE email = $1`, [
+                    rows[0].email.toLowerCase(),
+                ])
+                .catch(() => {});
+        }
+
         return NextResponse.redirect(`${baseUrl}/unsubscribe?status=${rowCount && rowCount > 0 ? 'success' : 'invalid'}`);
     } catch (err) {
         console.warn('Newsletter unsubscribe DB error:', err);

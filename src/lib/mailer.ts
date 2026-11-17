@@ -456,6 +456,69 @@ export function newsletterWelcomeHtml(unsubscribeLink?: string): string {
 </html>`;
 }
 
+export interface ExtensionReportEmailData {
+    domain: string;
+    midUsd: number;
+    lowUsd?: number | null;
+    highUsd?: number | null;
+    liquidationFloor?: number | null;
+    recommendedBin?: number | null;
+    leaseMonthly?: number | null;
+    udrpRating?: string | null;
+    reportUrl: string;
+    unsubscribeUrl?: string;
+}
+
+function escapeHtml(text: string): string {
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function usd(val: number | null | undefined, suffix = ''): string {
+    if (val == null || !Number.isFinite(val)) return 'N/A';
+    return `$${Math.round(val).toLocaleString()}${suffix}`;
+}
+
+export function extensionAppraisalReportHtml(data: ExtensionReportEmailData): string {
+    const safeDomain = escapeHtml(data.domain);
+    const safeUdrp = escapeHtml(data.udrpRating || 'Minimal Risk');
+    return `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"/><style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#090d16;color:#e2e8f0;padding:24px;margin:0}.card{max-width:560px;margin:0 auto;background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:28px;box-shadow:0 10px 25px rgba(0,0,0,0.5)}.brand{color:#818cf8;font-weight:900;font-size:20px;margin-bottom:14px}.hero{background:#020617;border:1px solid #1e293b;border-radius:12px;padding:18px;text-align:center;margin:16px 0}.price{font-size:32px;font-weight:900;color:#60a5fa;margin:4px 0}.grid{width:100%;border-collapse:collapse;margin:12px 0}.grid td{background:#111827;border:1px solid #1e293b;padding:10px;text-align:center;width:33.3%}.btn{display:inline-block;background:#6366f1;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 24px;border-radius:10px;margin:16px 0}.sub{color:#64748b;font-size:11px;line-height:1.6;margin-top:20px;border-top:1px solid #1e293b;padding-top:14px}</style></head>
+<body>
+<div class="card">
+    <div class="brand">Domain<span style="color:#a5b4fc">Voodoo</span> Chrome Extension Report</div>
+    <h2 style="color:#ffffff;margin-top:0;">Appraisal Snapshot: ${safeDomain}</h2>
+    <p style="color:#cbd5e1;font-size:13px;line-height:1.6;">Here is your saved DomainVoodoo CVM-4 valuation breakdown requested via the Chrome Extension.</p>
+    <div class="hero">
+        <div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Estimated Fair Market Value</div>
+        <div class="price">${usd(data.midUsd)}</div>
+        ${data.lowUsd != null && data.highUsd != null ? `<div style="font-size:12px;color:#94a3b8;">Range: ${usd(data.lowUsd)} &ndash; ${usd(data.highUsd)}</div>` : ''}
+    </div>
+    <table class="grid">
+        <tr>
+            <td><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;">48h Liquidation</div><div style="font-size:14px;font-weight:700;color:#f8fafc;margin-top:4px;">${usd(data.liquidationFloor)}</div></td>
+            <td><div style="font-size:10px;color:#93c5fd;text-transform:uppercase;">Retail BIN</div><div style="font-size:14px;font-weight:700;color:#ffffff;margin-top:4px;">${usd(data.recommendedBin ?? data.midUsd)}</div></td>
+            <td><div style="font-size:10px;color:#94a3b8;text-transform:uppercase;">24mo Lease</div><div style="font-size:14px;font-weight:700;color:#f8fafc;margin-top:4px;">${usd(data.leaseMonthly, '/mo')}</div></td>
+        </tr>
+    </table>
+    <p style="font-size:12px;color:#cbd5e1;">UDRP Trademark Status: <strong style="color:#6ee7b7">${safeUdrp}</strong></p>
+    <div style="text-align:center;">
+        <a href="${data.reportUrl}" class="btn">Open Full Due Diligence Terminal &rarr;</a>
+    </div>
+    <div class="sub">
+        You received this report because you synced your email inside the DomainVoodoo Chrome Extension.
+        ${data.unsubscribeUrl ? `<a href="${data.unsubscribeUrl}" style="color:#94a3b8;">Unsubscribe</a>` : ''}
+    </div>
+</div>
+</body>
+</html>`;
+}
+
 export function adOrderConfirmationHtml(slotId: number, company: string, amount: number): string {
     return `<!DOCTYPE html>
 <html>

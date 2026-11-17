@@ -36,7 +36,7 @@ const FAQS = [
     },
     {
         q: 'Does DomainVoodoo track my browsing history or collect personal data?',
-        a: 'No. DomainVoodoo has a strict zero-tracking policy. We do NOT log, store, sell, or monetize your browsing history. We do NOT read or store cookies, session tokens, or web form data. The only information transmitted is the domain name you request valuation for to calculate the algorithmic price.',
+        a: 'DomainVoodoo does NOT track background browsing history, read cookies, or monitor web forms. When you click the icon, only the active hostname is evaluated to calculate the domain appraisal. If you voluntarily submit your email address inside the extension popup to unlock full wholesale breakdowns or send appraisal reports to your inbox, we store that email solely to deliver requested reports and DomainVoodoo dispatch updates (with one-click unsubscribe in every email).',
     },
     {
         q: 'How do I pin DomainVoodoo to my Chrome toolbar for 1-click access?',

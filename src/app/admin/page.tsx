@@ -4,8 +4,9 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { AdSlotData, AdPurchaseData, AdminUser, AdminStats } from '@/lib/admin-data';
+import type { CapturedLead } from '@/lib/leads-store';
 
-type AdminTab = 'overview' | 'ads' | 'purchases' | 'users' | 'feed' | 'emails';
+type AdminTab = 'overview' | 'ads' | 'purchases' | 'users' | 'leads' | 'feed' | 'emails';
 type PurchaseStatus = 'active' | 'pending' | 'expired' | 'canceled';
 
 interface SentEmailRecord {
@@ -117,6 +118,11 @@ export default function AdminDashboardPage() {
     const [emailFilter, setEmailFilter] = useState<'all' | 'delivered' | 'failed'>('all');
     const [emailSearch, setEmailSearch] = useState('');
 
+    // Captured Leads (Chrome Extension + Newsletter) State
+    const [leads, setLeads] = useState<CapturedLead[]>([]);
+    const [leadQuery, setLeadQuery] = useState('');
+    const [leadSourceFilter, setLeadSourceFilter] = useState<'all' | 'chrome-extension' | 'newsletter'>('all');
+
     // Toast helper
     const showToast = (text: string, type: 'success' | 'error' = 'success') => {
         setActionMsg({ text, type });
@@ -140,12 +146,13 @@ export default function AdminDashboardPage() {
     const loadData = useCallback(async () => {
         setRefreshing(true);
         try {
-            const [statsRes, slotsRes, purchasesRes, usersRes, emailsRes] = await Promise.all([
+            const [statsRes, slotsRes, purchasesRes, usersRes, emailsRes, leadsRes] = await Promise.all([
                 fetch('/api/admin/stats'),
                 fetch('/api/admin/ads'),
                 fetch('/api/admin/purchases'),
                 fetch('/api/admin/users'),
                 fetch('/api/admin/emails'),
+                fetch('/api/admin/leads'),
             ]);
 
             if (statsRes.ok) {
@@ -168,6 +175,10 @@ export default function AdminDashboardPage() {
                 const em = await emailsRes.json();
                 setEmailLogs(em.emails || []);
                 setMailerConfig(em.mailerConfig || null);
+            }
+            if (leadsRes.ok) {
+                const ld = await leadsRes.json();
+                setLeads(ld.leads || []);
             }
         } catch (err) {
             console.error('Failed to load admin data:', err);
@@ -702,6 +713,7 @@ export default function AdminDashboardPage() {
                     { id: 'ads', label: '📢 4 Ad Boxes Manager', count: 4 },
                     { id: 'purchases', label: '💰 Ad Buyers & Orders', count: purchases.length },
                     { id: 'users', label: '👥 User Signups', count: users.length },
+                    { id: 'leads', label: '📩 Extension & Email Leads', count: leads.length },
                     { id: 'feed', label: '🚀 Live Link Push to GET', count: null },
                     { id: 'emails', label: '📧 Auto-Responders & Outbox', count: emailLogs.length },
                 ].map((tab) => (
@@ -2021,6 +2033,197 @@ export default function AdminDashboardPage() {
                                     </div>
                                 </div>
                             )}
+                        </div>
+                    </div>
+                );
+            })()}
+
+            {/* ========================================================================= */}
+            {/* TAB 4.5: CHROME EXTENSION & NEWSLETTER CAPTURED LEADS */}
+            {/* ========================================================================= */}
+            {activeTab === 'leads' && (() => {
+                const extCount = leads.filter((l) => l.source.includes('extension')).length;
+                const newsCount = leads.filter((l) => l.source === 'newsletter').length;
+                const activeCount = leads.filter((l) => l.status === 'active').length;
+
+                const q = leadQuery.trim().toLowerCase();
+                const filteredLeads = leads.filter((l) => {
+                    const matchesSource =
+                        leadSourceFilter === 'all'
+                            ? true
+                            : leadSourceFilter === 'chrome-extension'
+                            ? l.source.includes('extension')
+                            : l.source === 'newsletter';
+                    const matchesQuery =
+                        !q ||
+                        l.email.toLowerCase().includes(q) ||
+                        (l.lastDomain && l.lastDomain.toLowerCase().includes(q));
+                    return matchesSource && matchesQuery;
+                });
+
+                return (
+                    <div className="space-y-6">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <div className="flex items-center gap-2.5">
+                                    <h2 className="text-lg font-black text-white tracking-tight">
+                                        Chrome Extension &amp; Newsletter Leads
+                                    </h2>
+                                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
+                                        {leads.length} Captured Emails
+                                    </span>
+                                </div>
+                                <p className="text-xs text-slate-400 font-mono mt-0.5">
+                                    Real-time opt-in emails synced from the Google Chrome Extension popup and site dispatch forms.
+                                </p>
+                            </div>
+
+                            <a
+                                href="/api/admin/leads?key=domainvoodoo-admin-2026&format=csv"
+                                download="domainvoodoo_captured_leads.csv"
+                                className="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-emerald-900/60 hover:border-emerald-700 transition-all inline-flex items-center gap-1.5 shadow-sm shrink-0"
+                            >
+                                <span>📥</span>
+                                <span>Export Leads CSV</span>
+                            </a>
+                        </div>
+
+                        {/* KPI Summary Cards */}
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div className="card p-4 rounded-xl border-slate-800 bg-slate-900/70 space-y-1">
+                                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">Total Leads</div>
+                                <div className="text-2xl font-black font-mono text-white">{leads.length}</div>
+                                <div className="text-[11px] font-mono text-emerald-400">{activeCount} Active Subscribers</div>
+                            </div>
+                            <div className="card p-4 rounded-xl border-slate-800 bg-slate-900/70 space-y-1">
+                                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">Chrome Extension</div>
+                                <div className="text-2xl font-black font-mono text-brand-400">{extCount}</div>
+                                <div className="text-[11px] font-mono text-slate-400">Captured inside popup</div>
+                            </div>
+                            <div className="card p-4 rounded-xl border-slate-800 bg-slate-900/70 space-y-1">
+                                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">Dispatch Newsletter</div>
+                                <div className="text-2xl font-black font-mono text-cyan-300">{newsCount}</div>
+                                <div className="text-[11px] font-mono text-slate-400">Footer &amp; web signups</div>
+                            </div>
+                            <div className="card p-4 rounded-xl border-slate-800 bg-slate-900/70 space-y-1">
+                                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">Total Lookups</div>
+                                <div className="text-2xl font-black font-mono text-purple-300">
+                                    {leads.reduce((acc, l) => acc + (l.lookupCount || 1), 0).toLocaleString()}
+                                </div>
+                                <div className="text-[11px] font-mono text-slate-400">Domain checks by leads</div>
+                            </div>
+                        </div>
+
+                        {/* Filter & Search Bar */}
+                        <div className="card p-4 rounded-2xl border-slate-800 bg-slate-900/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                            <input
+                                type="text"
+                                placeholder="Search captured emails or domains..."
+                                value={leadQuery}
+                                onChange={(e) => setLeadQuery(e.target.value)}
+                                className="input flex-1 text-xs font-mono bg-slate-950 border-slate-800"
+                            />
+                            <div className="flex items-center gap-1.5 text-xs font-mono">
+                                {([
+                                    { id: 'all', label: `All (${leads.length})` },
+                                    { id: 'chrome-extension', label: `Chrome Extension (${extCount})` },
+                                    { id: 'newsletter', label: `Newsletter (${newsCount})` },
+                                ] as const).map((f) => (
+                                    <button
+                                        key={f.id}
+                                        onClick={() => setLeadSourceFilter(f.id)}
+                                        className={`px-3 py-1.5 rounded-lg text-[11px] border transition-colors ${
+                                            leadSourceFilter === f.id
+                                                ? 'bg-brand-600 text-white border-brand-500 font-bold'
+                                                : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
+                                        }`}
+                                    >
+                                        {f.label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Table */}
+                        <div className="card rounded-2xl border-slate-800 bg-slate-900/80 overflow-hidden">
+                            <div className="overflow-x-auto">
+                                {filteredLeads.length === 0 ? (
+                                    <div className="p-10 text-center text-xs font-mono text-slate-500 space-y-2">
+                                        <div className="text-2xl">📩</div>
+                                        <div>No captured leads yet. Emails collected via the Chrome Extension or Newsletter appear here immediately.</div>
+                                    </div>
+                                ) : (
+                                    <table className="w-full text-left text-xs font-mono">
+                                        <thead className="bg-slate-950/90 text-slate-400 uppercase tracking-wider border-b border-slate-800 text-[11px]">
+                                            <tr>
+                                                <th className="p-3.5">Email Address</th>
+                                                <th className="p-3.5">Source</th>
+                                                <th className="p-3.5">Last Appraised Domain</th>
+                                                <th className="p-3.5 text-right">Est. Value</th>
+                                                <th className="p-3.5 text-center">Lookups</th>
+                                                <th className="p-3.5">Status</th>
+                                                <th className="p-3.5 text-right">Last Active</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                                            {filteredLeads.map((lead) => (
+                                                <tr key={lead.email} className="hover:bg-slate-800/40 transition-colors">
+                                                    <td className="p-3.5 font-bold text-white">{lead.email}</td>
+                                                    <td className="p-3.5">
+                                                        <span
+                                                            className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
+                                                                lead.source.includes('extension')
+                                                                    ? 'bg-indigo-950/80 text-indigo-300 border-indigo-800'
+                                                                    : 'bg-cyan-950/80 text-cyan-300 border-cyan-800'
+                                                            }`}
+                                                        >
+                                                            {lead.source.includes('extension') ? '🧩 Chrome Ext' : '📰 Newsletter'}
+                                                        </span>
+                                                    </td>
+                                                    <td className="p-3.5">
+                                                        {lead.lastDomain ? (
+                                                            <Link
+                                                                href={`/valuation/${encodeURIComponent(lead.lastDomain)}`}
+                                                                target="_blank"
+                                                                className="text-brand-300 hover:underline"
+                                                            >
+                                                                {lead.lastDomain} ↗
+                                                            </Link>
+                                                        ) : (
+                                                            <span className="text-slate-600">—</span>
+                                                        )}
+                                                    </td>
+                                                    <td className="p-3.5 text-right text-emerald-400 font-bold">
+                                                        {lead.lastValuationUsd != null
+                                                            ? `$${Math.round(lead.lastValuationUsd).toLocaleString()}`
+                                                            : '—'}
+                                                    </td>
+                                                    <td className="p-3.5 text-center text-slate-300">{lead.lookupCount}</td>
+                                                    <td className="p-3.5">
+                                                        <span
+                                                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                                                lead.status === 'active'
+                                                                    ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
+                                                                    : 'bg-rose-950 text-rose-400 border border-rose-800'
+                                                            }`}
+                                                        >
+                                                            {lead.status}
+                                                        </span>
+                                                    </td>
+                                                    <td className="p-3.5 text-right text-slate-400 text-[11px]">
+                                                        {new Date(lead.updatedAt).toLocaleString([], {
+                                                            month: 'short',
+                                                            day: 'numeric',
+                                                            hour: '2-digit',
+                                                            minute: '2-digit',
+                                                        })}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                )}
+                            </div>
                         </div>
                     </div>
                 );

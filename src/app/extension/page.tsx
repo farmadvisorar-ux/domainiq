@@ -51,7 +51,7 @@ export default function ExtensionPage() {
                     >
                         <span>📦</span>
                         <span>Download Extension ZIP (.zip)</span>
-                        <span className="text-[10px] opacity-80 font-mono">(48 KB)</span>
+                        <span className="text-[10px] opacity-80 font-mono">(50 KB • v1.1)</span>
                     </a>
 
                     <Link href="/" className="btn-secondary !py-3 !px-5 text-xs font-semibold">

@@ -1,21 +1,26 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { performValuation } from '@/lib/valuation-request';
+import { corsOptionsResponse, withCorsJson } from '@/lib/cors';
+
+export async function OPTIONS() {
+    return corsOptionsResponse();
+}
 
 async function handle(domainInput: string | null) {
     if (!domainInput) {
-        return NextResponse.json({ error: 'Missing "domain" parameter' }, { status: 400 });
+        return withCorsJson({ error: 'Missing "domain" parameter' }, 400);
     }
 
     try {
         const { result, remainingFree, error, status } = await performValuation(domainInput);
         if (error) {
-            return NextResponse.json({ error }, { status: status ?? 400 });
+            return withCorsJson({ error }, status ?? 400);
         }
-        return NextResponse.json({ result, remainingFree });
+        return withCorsJson({ result, remainingFree });
     } catch (err) {
-        return NextResponse.json(
+        return withCorsJson(
             { error: err instanceof Error ? err.message : 'Evaluation failed' },
-            { status: 500 },
+            500,
         );
     }
 }
