@@ -50,6 +50,14 @@ export default function Footer() {
                     <p className="text-slate-400 leading-relaxed">
                         Deterministic domain valuation terminal. Transparent multi-tier models, real reported sales comps, and automated due diligence.
                     </p>
+                    {/* Direct Contact Phone */}
+                    <div className="pt-1">
+                        <div className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Direct Phone Support</div>
+                        <a href="tel:903-690-5969" className="text-sm font-mono font-bold text-brand-300 hover:text-white transition-colors flex items-center gap-1.5 mt-0.5">
+                            <span>📞</span>
+                            <span>903-690-5969</span>
+                        </a>
+                    </div>
                     {/* Live System Status Indicator */}
                     <div className="flex items-center gap-2 pt-2 text-[11px] font-mono text-emerald-400">
                         <span className="relative flex h-2 w-2">
@@ -134,6 +142,11 @@ export default function Footer() {
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
                 <span>© {new Date().getFullYear()} DomainVoodoo Inc. Algorithmic estimates for informational decision intelligence, not guaranteed appraisal warrants.</span>
+                <span className="text-slate-700">•</span>
+                <a href="tel:903-690-5969" className="text-brand-400 hover:text-brand-300 font-mono font-medium transition-colors flex items-center gap-1">
+                    <span>📞</span>
+                    <span>903-690-5969</span>
+                </a>
                 <span className="text-slate-700">•</span>
                 <Link href="/support" className="text-slate-400 hover:text-white transition-colors">
                     Support

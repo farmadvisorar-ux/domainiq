@@ -426,9 +426,14 @@ function AdvertiseForm() {
                 {submitting ? 'Submitting Banner Placement...' : `Submit Reservation for Box #${selectedSlot} (${currentPos?.priceUsd ?? 499}/mo) →`}
             </button>
 
-            <p className="text-[11px] text-center text-slate-500 font-mono">
-                No immediate credit card charge. Our team verifies your creative and provides payment checkout via Escrow, Stripe, or Wire.
-            </p>
+            <div className="space-y-1 text-center font-mono text-[11px] text-slate-500">
+                <p>
+                    No immediate credit card charge. Our team verifies your creative and provides payment checkout via Escrow, Stripe, or Wire.
+                </p>
+                <p className="text-slate-400">
+                    Questions or custom enterprise sponsorship? Call us at <a href="tel:903-690-5969" className="text-brand-400 font-bold hover:underline">903-690-5969</a> or email <a href="mailto:support@domainvoodoo.com" className="text-brand-400 hover:underline">support@domainvoodoo.com</a>.
+                </p>
+            </div>
         </form>
     );
 }

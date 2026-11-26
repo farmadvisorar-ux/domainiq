@@ -125,7 +125,7 @@ export default function TermsOfServicePage() {
                         <span>Contact &amp; Legal Support</span>
                     </h2>
                     <p>
-                        For legal notices, compliance inquiries, or questions regarding these Terms of Service, please reach out via our official <Link href="/support" className="text-brand-400 hover:underline">Support &amp; Help Center</Link> or email our team directly at <a href="mailto:support@domainvoodoo.com" className="text-brand-400 font-mono hover:underline">support@domainvoodoo.com</a>.
+                        For legal notices, compliance inquiries, or questions regarding these Terms of Service, please reach out via our official <Link href="/support" className="text-brand-400 hover:underline">Support &amp; Help Center</Link>, call our direct line at <a href="tel:903-690-5969" className="text-brand-400 font-mono hover:underline">903-690-5969</a>, or email our team directly at <a href="mailto:support@domainvoodoo.com" className="text-brand-400 font-mono hover:underline">support@domainvoodoo.com</a>.
                     </p>
                 </section>
             </div>

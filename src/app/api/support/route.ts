@@ -39,11 +39,12 @@ export async function POST(req: Request) {
             message: 'Your support ticket has been received. Our developer team responds within 24 hours.',
             eta: 'Under 24 hours',
             directEmail: 'support@domainvoodoo.com',
+            directPhone: '903-690-5969',
         });
     } catch (err: unknown) {
         console.error('Support ticket error:', err);
         return NextResponse.json(
-            { error: 'Failed to submit support request. Please email support@domainvoodoo.com directly.' },
+            { error: 'Failed to submit support request. Please call 903-690-5969 or email support@domainvoodoo.com directly.' },
             { status: 500 }
         );
     }

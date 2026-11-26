@@ -248,6 +248,20 @@ export default function MobileNavMenu({ session }: MobileNavMenuProps) {
                             </div>
                         </div>
 
+                        {/* Direct Phone Support Callout */}
+                        <div className="pt-1">
+                            <a
+                                href="tel:903-690-5969"
+                                className="flex items-center justify-between p-3 rounded-xl bg-brand-950/40 hover:bg-brand-950/70 border border-brand-800/60 text-brand-300 font-mono text-xs transition-colors"
+                            >
+                                <div className="flex items-center gap-2">
+                                    <span className="text-base">📞</span>
+                                    <span className="font-bold text-white">Direct Phone Support</span>
+                                </div>
+                                <span className="font-bold text-brand-300">903-690-5969</span>
+                            </a>
+                        </div>
+
                         {/* Featured Badges & Live System Status */}
                         <div className="pt-2 pb-6 border-t border-slate-900 flex flex-col items-center gap-3">
                             <div className="flex flex-wrap items-center justify-center gap-2.5">

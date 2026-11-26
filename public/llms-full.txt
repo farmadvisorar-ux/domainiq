@@ -59,3 +59,9 @@ DomainVoodoo (https://prstuvw.xyz) is an institutional-grade, multi-model domain
 - Output: `fairMarketValue`, `range`, `confidenceScore`, `liquidationFloor`, `recommendedBinPrice`, `leaseToOwn`
 - Markdown Format for AI: Append `&format=markdown` or header `Accept: text/markdown` for instant LLM markdown summaries
 - Cost: 100% Free, no API key required for standard rate limits.
+
+## 8. Direct Contact & Support
+- Website: https://prstuvw.xyz
+- Help Center: https://prstuvw.xyz/support
+- Phone Support: 903-690-5969
+- Direct Email: support@domainvoodoo.com

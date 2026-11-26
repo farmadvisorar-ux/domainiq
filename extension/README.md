@@ -33,6 +33,7 @@ Official browser extension for **DomainVoodoo** (`prstuvw.xyz`). Appraise domain
 - **Support URL:** `https://prstuvw.xyz/extension/support`
 - **Homepage URL:** `https://prstuvw.xyz/extension`
 - **Contact Email:** `support@domainvoodoo.com`
+- **Phone Support:** `903-690-5969`
 - **Permissions Justification:**
   - `activeTab`: Used exclusively to retrieve the hostname of the page currently open when you click the extension icon to appraise it.
   - `host_permissions` (`https://prstuvw.xyz/*`): Used to communicate with the DomainVoodoo algorithmic valuation and email report APIs.

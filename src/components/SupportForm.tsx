@@ -221,8 +221,10 @@ export default function SupportForm({
             )}
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-                <span className="text-[11px] text-slate-400 text-center sm:text-left">
-                    Direct Email: <a href="mailto:support@domainvoodoo.com" className="text-brand-400 hover:underline">support@domainvoodoo.com</a>
+                <span className="text-[11px] text-slate-400 text-center sm:text-left flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span>Email: <a href="mailto:support@domainvoodoo.com" className="text-brand-400 hover:underline">support@domainvoodoo.com</a></span>
+                    <span className="text-slate-600">•</span>
+                    <span>Phone: <a href="tel:903-690-5969" className="text-brand-400 font-mono hover:underline font-semibold">903-690-5969</a></span>
                 </span>
 
                 <button
