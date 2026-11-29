@@ -83,14 +83,14 @@ body {
 }
 
 /* ======================================================== */
-/* FALL / THANKSGIVING SEASONAL ANIMATIONS                  */
+/* WINTER WONDERLAND & HOLIDAY ANIMATIONS                   */
 /* ======================================================== */
 
-/* Falling Autumn Leaves Physics (Starts safely below header, never obstructed) */
-@keyframes leafFall {
+/* Falling Snow & Ornament Physics (Starts safely below header, never obstructed) */
+@keyframes snowFall {
     0% {
         transform: translateY(0px) rotate(0deg);
-        opacity: 0.95;
+        opacity: 0.92;
     }
     10% {
         opacity: 1;
@@ -104,27 +104,62 @@ body {
     }
 }
 
-@keyframes leafSway {
+@keyframes snowDrift {
     0% {
-        margin-left: -32px;
-        transform: rotate(-18deg) scaleX(1);
+        margin-left: -26px;
+        transform: rotate(-14deg);
     }
     50% {
-        transform: rotate(14deg) scaleX(0.85);
+        margin-left: 26px;
+        transform: rotate(14deg);
     }
     100% {
-        margin-left: 32px;
-        transform: rotate(26deg) scaleX(1.05);
+        margin-left: -18px;
+        transform: rotate(-10deg);
     }
 }
 
-/* Autumn Tree Sway & Shake Keyframes */
+@keyframes snowDriftFromLeftTree {
+    0% {
+        transform: translate(0px, 0px) rotate(0deg);
+        opacity: 0.95;
+    }
+    30% {
+        transform: translate(40px, 24vh) rotate(90deg);
+    }
+    65% {
+        transform: translate(18px, 60vh) rotate(220deg);
+    }
+    100% {
+        transform: translate(36px, 102vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes snowDriftFromRightTree {
+    0% {
+        transform: translate(0px, 0px) rotate(0deg);
+        opacity: 0.95;
+    }
+    30% {
+        transform: translate(-40px, 24vh) rotate(-90deg);
+    }
+    65% {
+        transform: translate(-18px, 60vh) rotate(-220deg);
+    }
+    100% {
+        transform: translate(-36px, 102vh) rotate(-360deg);
+        opacity: 0;
+    }
+}
+
+/* Snow-Capped Pine Tree Sway & Shake Keyframes */
 @keyframes treeSwayLeft {
     0%, 100% {
         transform: rotate(0deg);
     }
     50% {
-        transform: rotate(2deg) skewX(1deg);
+        transform: rotate(1.6deg) skewX(0.8deg);
     }
 }
 
@@ -133,7 +168,7 @@ body {
         transform: rotate(0deg);
     }
     50% {
-        transform: rotate(-2deg) skewX(-1deg);
+        transform: rotate(-1.6deg) skewX(-0.8deg);
     }
 }
 
@@ -155,92 +190,55 @@ body {
     }
 }
 
-@keyframes leafDriftFromLeftTree {
-    0% {
-        transform: translate(0px, 0px) rotate(0deg);
-        opacity: 0.95;
-    }
-    25% {
-        transform: translate(35px, 20vh) rotate(80deg);
-    }
-    50% {
-        transform: translate(15px, 45vh) rotate(160deg);
-    }
-    75% {
-        transform: translate(45px, 75vh) rotate(260deg);
-    }
-    100% {
-        transform: translate(25px, 102vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-@keyframes leafDriftFromRightTree {
-    0% {
-        transform: translate(0px, 0px) rotate(0deg);
-        opacity: 0.95;
-    }
-    25% {
-        transform: translate(-35px, 20vh) rotate(-80deg);
-    }
-    50% {
-        transform: translate(-15px, 45vh) rotate(-160deg);
-    }
-    75% {
-        transform: translate(-45px, 75vh) rotate(-260deg);
-    }
-    100% {
-        transform: translate(-25px, 102vh) rotate(-360deg);
-        opacity: 0;
-    }
-}
-
-/* Occasional Winter Snowfall Flurry Animations */
-@keyframes snowFall {
-    0% {
-        transform: translateY(0px);
-        opacity: 0.9;
-    }
-    10% {
-        opacity: 1;
-    }
-    90% {
-        opacity: 0.95;
-    }
-    100% {
-        transform: translateY(105vh);
-        opacity: 0;
-    }
-}
-
-@keyframes snowDrift {
-    0% {
-        margin-left: -20px;
-        transform: rotate(0deg);
-    }
-    50% {
-        margin-left: 20px;
-        transform: rotate(180deg);
-    }
-    100% {
-        margin-left: -10px;
-        transform: rotate(360deg);
-    }
-}
-
+/* Aurora & Frost Sky Pulse */
 @keyframes winterFrostPulse {
     0%, 100% {
-        opacity: 0.12;
+        opacity: 0.16;
     }
     50% {
+        opacity: 0.42;
+    }
+}
+
+@keyframes auroraShift {
+    0%, 100% {
+        transform: translateX(-6%) scale(1);
         opacity: 0.35;
     }
+    50% {
+        transform: translateX(6%) scale(1.06);
+        opacity: 0.58;
+    }
 }
 
-/* Strutting Turkey Trot Animations */
-@keyframes turkeyTrotLeftToRight {
+/* Flying Santa & Reindeer Sleigh Across Upper Viewport */
+@keyframes santaFlyAcross {
     0% {
-        transform: translate(-12vw, 0) scale(0.95);
+        transform: translate(-24vw, 48px) rotate(-4deg) scale(0.92);
+        opacity: 0;
+    }
+    6% {
+        opacity: 1;
+    }
+    35% {
+        transform: translate(28vw, 14px) rotate(1deg) scale(1);
+    }
+    65% {
+        transform: translate(65vw, 34px) rotate(-2deg) scale(0.98);
+    }
+    94% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(118vw, -12px) rotate(-5deg) scale(0.92);
+        opacity: 0;
+    }
+}
+
+/* Parade Characters (Reindeer & Gingerbread Men & Snowmen) */
+@keyframes paradeLeftToRight {
+    0% {
+        transform: translate(-14vw, 0) scale(0.96);
         opacity: 0;
     }
     4% {
@@ -250,14 +248,14 @@ body {
         opacity: 1;
     }
     100% {
-        transform: translate(112vw, 0) scale(0.95);
+        transform: translate(114vw, 0) scale(0.96);
         opacity: 0;
     }
 }
 
-@keyframes turkeyTrotRightToLeft {
+@keyframes paradeRightToLeft {
     0% {
-        transform: translate(112vw, 0) scaleX(-1) scale(0.95);
+        transform: translate(114vw, 0) scaleX(-1) scale(0.96);
         opacity: 0;
     }
     4% {
@@ -267,43 +265,43 @@ body {
         opacity: 1;
     }
     100% {
-        transform: translate(-12vw, 0) scaleX(-1) scale(0.95);
+        transform: translate(-14vw, 0) scaleX(-1) scale(0.96);
         opacity: 0;
     }
 }
 
-@keyframes turkeyWobble {
+@keyframes characterBounce {
     0%, 100% {
-        transform: rotate(-6deg) translateY(0);
+        transform: rotate(-5deg) translateY(0);
     }
     50% {
-        transform: rotate(6deg) translateY(-8px);
+        transform: rotate(5deg) translateY(-9px);
     }
 }
 
-@keyframes turkeyBob {
+@keyframes holidayBob {
     0%, 100% {
         transform: translateY(0) rotate(0deg);
     }
     50% {
-        transform: translateY(-12px) rotate(-3deg);
+        transform: translateY(-10px) rotate(-3deg);
     }
 }
 
-/* Harvest Cornucopia & Golden Aura */
-@keyframes harvestGlowPulse {
+/* North Pole Workshop Glow */
+@keyframes winterGlowPulse {
     0%, 100% {
-        filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.75)) drop-shadow(0 0 32px rgba(234, 88, 12, 0.4));
+        filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.7)) drop-shadow(0 0 28px rgba(16, 185, 129, 0.35));
         transform: scale(1);
     }
     50% {
-        filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 45px rgba(245, 158, 11, 0.6));
+        filter: drop-shadow(0 0 22px rgba(125, 211, 252, 0.95)) drop-shadow(0 0 42px rgba(56, 189, 248, 0.55));
         transform: scale(1.04);
     }
 }
 
 /* Soundburst Confetti Card Pop */
-@keyframes harvestPop {
+@keyframes holidayPop {
     0% {
         opacity: 0;
         transform: translate(-50%, -20%) scale(0.6);
@@ -322,8 +320,20 @@ body {
     }
 }
 
-.animate-harvest-pop {
-    animation: harvestPop 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-holiday-pop {
+    animation: holidayPop 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Twinkle Lights */
+@keyframes twinkleLight {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.18);
+    }
 }
 
 /* Cursor Spark Particle Float */

@@ -91,9 +91,9 @@ const PILLARS = [
 
 const CURATED_SHOWCASE = [
     { domain: 'insurance.com', fmv: '$35,600,000', floor: '$4,272,000', rating: 'Ultra-Liquid', tier: 'AAA+', dr: '10.0 / 10' },
-    { domain: 'harvest.ai', fmv: '$350,000', floor: '$78,000', rating: '🦃 Harvest Tech', tier: 'AAA', dr: '9.8 / 10' },
+    { domain: 'snow.ai', fmv: '$240,000', floor: '$52,000', rating: '❄️ Winter Tech', tier: 'AAA', dr: '9.6 / 10' },
     { domain: 'voice.com', fmv: '$30,000,000', floor: '$3,600,000', rating: 'Ultra-Liquid', tier: 'AAA+', dr: '10.0 / 10' },
-    { domain: 'feast.com', fmv: '$85,000', floor: '$18,500', rating: '🍂 Holiday Brand', tier: 'AA', dr: '8.8 / 10' },
+    { domain: 'holiday.com', fmv: '$950,000', floor: '$210,000', rating: '🎅 Holiday Brand', tier: 'AA+', dr: '9.4 / 10' },
     { domain: 'ai.com', fmv: '$11,000,000', floor: '$1,320,000', rating: 'Ultra-Liquid', tier: 'AAA+', dr: '10.0 / 10' },
     { domain: 'cloudscale.ai', fmv: '$42,500', floor: '$9,200', rating: 'High Liquidity', tier: 'A', dr: '8.6 / 10' },
 ];
@@ -176,15 +176,15 @@ export default function HomePage() {
 
             {/* Hero Section */}
             <section className="text-center space-y-6 relative">
-                {/* Ambient Thanksgiving Glow */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-gradient-to-r from-amber-600/15 via-orange-600/15 to-rose-600/15 blur-[120px] pointer-events-none rounded-full" />
+                {/* Ambient Winter Aurora Glow */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[360px] bg-gradient-to-r from-sky-500/18 via-cyan-500/15 to-emerald-500/15 blur-[120px] pointer-events-none rounded-full" />
 
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 text-xs font-mono font-semibold shadow-lg shadow-amber-500/10">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-sky-400/40 text-sky-200 text-xs font-mono font-semibold shadow-lg shadow-sky-500/15">
                     <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
                     </span>
-                    <span>🦃 Thanksgiving &amp; Fall Edition · 100% Free · Harvest Real Domain Equity</span>
+                    <span>❄️ Winter Wonderland Edition · 🎅 Santa, Reindeer &amp; Snowmen · Crisp Domain Equity</span>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -195,7 +195,7 @@ export default function HomePage() {
 
                 <h1 className="mx-auto max-w-4xl text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
                     What is your domain{' '}
-                    <span className="bg-gradient-to-r from-amber-400 via-orange-300 to-rose-400 bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-sky-300 via-white to-cyan-300 bg-clip-text text-transparent">
                         actually worth?
                     </span>
                 </h1>
@@ -204,22 +204,22 @@ export default function HomePage() {
                     Stop relying on opaque black boxes. Get an instant, fully explainable valuation backed by real comparable sales, multi-channel pricing spreads, and automated legal due diligence.
                 </p>
 
-                {/* Search Bar Console with Thanksgiving Accents */}
+                {/* Search Bar Console with Winter Wonderland Accents */}
                 <div className="mx-auto max-w-2xl pt-2 relative">
-                    {/* Harvest Header Subtitle */}
-                    <div className="flex items-center justify-center gap-2 text-xs font-mono text-amber-400/90 font-bold mb-2.5">
-                        <span className="animate-pulse">🍁</span>
-                        <span>Harvest an Instant Real-Time Domain Appraisal with CVM-4</span>
-                        <span className="animate-pulse">🦃</span>
+                    {/* Holiday Header Subtitle */}
+                    <div className="flex items-center justify-center gap-2 text-xs font-mono text-sky-300/90 font-bold mb-2.5">
+                        <span className="animate-pulse">⛄</span>
+                        <span>Unwrap an Instant Real-Time Domain Appraisal with CVM-4</span>
+                        <span className="animate-pulse">🎅</span>
                     </div>
 
                     <div className="relative">
-                        {/* Corner Perched Autumn Leaves & Turkey */}
-                        <div className="absolute -top-3.5 -left-3.5 text-2xl sm:text-3xl select-none z-20 animate-bounce pointer-events-none" style={{ animationDuration: '3s' }}>
-                            🍁
+                        {/* Corner Perched Snowman & Santa */}
+                        <div className="absolute -top-3.5 -left-3.5 text-2xl sm:text-3xl select-none z-20 animate-bounce pointer-events-none filter drop-shadow-[0_0_10px_rgba(186,230,253,0.9)]" style={{ animationDuration: '3s' }}>
+                            ⛄
                         </div>
-                        <div className="absolute -top-3.5 -right-3.5 text-2xl sm:text-3xl select-none z-20 pointer-events-none filter drop-shadow-[0_0_12px_rgba(255,140,0,0.9)] animate-pulse">
-                            🦃
+                        <div className="absolute -top-3.5 -right-3.5 text-2xl sm:text-3xl select-none z-20 pointer-events-none filter drop-shadow-[0_0_12px_rgba(248,113,113,0.9)] animate-pulse">
+                            🎅
                         </div>
                         <DomainCheckerForm />
                     </div>

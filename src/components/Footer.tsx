@@ -126,11 +126,11 @@ export default function Footer() {
                 </div>
             </div>
 
-            {/* Thanksgiving Harvest Greetings Banner */}
-            <div className="border-t border-amber-950/50 bg-amber-950/20 py-3 text-center text-xs font-mono text-amber-400/90 flex items-center justify-center gap-2 shadow-inner">
-                <span>🍂</span>
-                <span>Happy Thanksgiving from the DomainVoodoo team! Feast on transparent domain valuations &amp; harvest real market comps.</span>
-                <span>🦃</span>
+            {/* Winter Wonderland Holiday Greetings Banner */}
+            <div className="border-t border-sky-900/50 bg-sky-950/25 py-3 text-center text-xs font-mono text-sky-300/95 flex items-center justify-center gap-2 px-4 shadow-inner">
+                <span>⛄</span>
+                <span>Happy Holidays from the DomainVoodoo team! Celebrate winter with Santa, reindeer, gingerbread men &amp; crystal-clear market comps.</span>
+                <span>🎅🦌🍪</span>
             </div>
 
             {/* Bottom Copyright Bar */}
