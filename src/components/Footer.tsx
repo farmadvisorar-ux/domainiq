@@ -126,13 +126,6 @@ export default function Footer() {
                 </div>
             </div>
 
-            {/* Winter Wonderland Holiday Greetings Banner */}
-            <div className="border-t border-sky-900/50 bg-sky-950/25 py-3 text-center text-xs font-mono text-sky-300/95 flex items-center justify-center gap-2 px-4 shadow-inner">
-                <span>⛄</span>
-                <span>Happy Holidays from the DomainVoodoo team! Celebrate winter with Santa, reindeer, gingerbread men &amp; crystal-clear market comps.</span>
-                <span>🎅🦌🍪</span>
-            </div>
-
             {/* Bottom Copyright Bar */}
             <div className="border-t border-slate-900 py-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <div className="flex flex-wrap items-center justify-center gap-3">

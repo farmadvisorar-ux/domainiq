@@ -4,14 +4,14 @@ import './globals.css';
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
 import MarketTicker from '@/components/MarketTicker';
-import WinterEffects from '@/components/WinterEffects';
+import WinterStoryCanvas from '@/components/WinterStoryCanvas';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://prstuvw.xyz'),
     title: {
         default: 'DomainVoodoo — Institutional-Grade Domain Valuation Engine',
-        template: '%s | DomainVoodoo',
+        template: '%s',
     },
     description:
         'Instant, transparent domain appraisals powered by 14.8M+ verified sales comps, multi-channel pricing matrices, and automated UDRP due diligence.',
@@ -105,7 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 />
             </head>
             <body className="flex min-h-screen flex-col font-sans bg-slate-950 text-slate-100 bg-tech-grid relative">
-                <WinterEffects />
+                <WinterStoryCanvas />
                 <MarketTicker />
                 <NavBar />
                 <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-10 relative z-10">{children}</main>

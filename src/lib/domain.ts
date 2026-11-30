@@ -72,6 +72,35 @@ export function extractTld(domain: string): string {
     return parts[parts.length - 1] ?? '';
 }
 
+/** Safely decodes a dynamic route segment without throwing URIError on malformed escapes. */
+export function safeDecodeParam(raw: string): string {
+    try {
+        return decodeURIComponent(raw || '');
+    } catch {
+        return raw || '';
+    }
+}
+
+const STATIC_ASSET_EXT_RE = /\.(css|js|mjs|map|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|xml|json|txt)$/i;
+
+/** Rejects URL-template placeholders (e.g. `{search_term_string}`), JS literals, and static asset filenames. */
+export function isJunkDomainInput(rawInput: string): boolean {
+    const trimmed = (rawInput || '').trim();
+    if (!trimmed) return true;
+    if (/[{}\[\]<>]/.test(trimmed)) return true;
+    const lower = trimmed.toLowerCase();
+    if (
+        lower === 'search_term_string' ||
+        lower === 'null' ||
+        lower === 'undefined' ||
+        lower === '[object object]' ||
+        lower === 'nan'
+    ) {
+        return true;
+    }
+    return STATIC_ASSET_EXT_RE.test(lower);
+}
+
 /** The registrable label before the TLD, e.g. `example` for `example.com`. */
 export function rootLabel(domain: string): string {
     const normalized = normalizeDomain(domain);

@@ -227,8 +227,8 @@ export default function ArticleDetailPage({ params }: Props) {
             <div className="rounded-2xl border border-sky-500/30 bg-sky-950/20 p-5 space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono text-sky-300">
                     <span className="font-bold flex items-center gap-1.5">
-                        <span>❄️</span>
-                        <span>Winter Valuation Sandbox</span>
+                        <span>⚡</span>
+                        <span>Live CVM-4 Valuation Sandbox</span>
                     </span>
                     <span>Test your domain with our CVM-4 engine</span>
                 </div>

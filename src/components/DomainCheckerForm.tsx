@@ -6,12 +6,12 @@ import { useRouter } from 'next/navigation';
 import { normalizeDomain } from '@/lib/domain';
 
 const PRESETS = [
-    { label: '❄️ Winter AI', domain: 'snow.ai' },
     { label: '🏛️ Mega Comp', domain: 'insurance.com' },
+    { label: '⚡ Enterprise AI', domain: 'cloudscale.ai' },
     { label: '🧙 Voodoo Brand', domain: 'voodoo.com' },
     { label: '🔥 AI Tech', domain: 'neural.ai' },
     { label: '💎 Rare 3L', domain: 'sky.com' },
-    { label: '⚡ Fintech', domain: 'quickpay.io' },
+    { label: '💳 Fintech', domain: 'quickpay.io' },
 ];
 
 export default function DomainCheckerForm({
@@ -73,10 +73,9 @@ export default function DomainCheckerForm({
         <div className="w-full space-y-3">
             <form onSubmit={handleSubmit} className="w-full relative">
                 <div className="relative flex flex-col gap-2.5 sm:flex-row items-center p-1.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 shadow-2xl shadow-sky-950/35 backdrop-blur-xl focus-within:border-sky-400/80 focus-within:ring-4 focus-within:ring-sky-400/20 transition-all duration-300">
-                    {/* Left Icon with Winter Frost flair */}
+                    {/* Left Icon */}
                     <div className="hidden sm:flex items-center pl-3.5 text-slate-400">
                         <span className="font-mono text-xs font-bold text-sky-300 flex items-center gap-1.5">
-                            <span className="filter drop-shadow-[0_0_6px_rgba(56,189,248,0.85)]">⛄</span>
                             <span>DV &gt;</span>
                         </span>
                     </div>
@@ -85,7 +84,7 @@ export default function DomainCheckerForm({
                         className={`w-full bg-transparent px-3 py-3 text-white placeholder:text-slate-500 focus:outline-none font-mono text-base sm:text-lg tracking-tight ${
                             size === 'lg' ? 'py-3.5' : ''
                         }`}
-                        placeholder="yourdomain.com (e.g. snow.ai, cloudscale.net)"
+                        placeholder="yourdomain.com (e.g. cloudscale.ai, cobalt.com)"
                         value={value}
                         onChange={(e) => {
                             setValue(e.target.value);
@@ -118,7 +117,7 @@ export default function DomainCheckerForm({
                             size === 'lg' ? 'text-base py-3.5 px-7' : '!py-2.5 !px-5'
                         }`}
                     >
-                        <span>Appraise Domain ❄️</span>
+                        <span>Appraise Domain</span>
                         <span className="ml-2 font-mono text-xs opacity-75 hidden sm:inline">↵</span>
                     </button>
                 </div>

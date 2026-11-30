@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { performValuation } from '@/lib/valuation-request';
-import { normalizeDomain } from '@/lib/domain';
+import { normalizeDomain, isJunkDomainInput, safeDecodeParam } from '@/lib/domain';
 import { formatUsd, formatUsdExact } from '@/lib/format';
 import PrintCertificateButton from '@/components/PrintCertificateButton';
 
@@ -12,14 +13,17 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const rawDomain = decodeURIComponent(params.domain);
+    const rawDomain = safeDecodeParam(params.domain);
+    if (isJunkDomainInput(rawDomain)) {
+        return {
+            title: 'Certificate Not Found | DomainVoodoo',
+            robots: { index: false, follow: false },
+        };
+    }
     const domain = normalizeDomain(rawDomain);
     return {
-        title: `Official Appraisal Certificate for ${domain}`,
+        title: `Official Appraisal Certificate for ${domain} | DomainVoodoo`,
         description: `Official printable valuation certificate and due diligence brief for ${domain}, issued by DomainVoodoo.`,
-        alternates: {
-            canonical: `https://prstuvw.xyz/valuation/${encodeURIComponent(domain)}`,
-        },
         robots: {
             index: false,
             follow: true,
@@ -28,14 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CertificatePage({ params }: Props) {
-    let domain = decodeURIComponent(params.domain || '').trim().toLowerCase();
-    domain = domain
-        .replace(/^https?:\/\//, '')
-        .replace(/^www\./, '')
-        .replace(/\/.*$/, '')
-        .replace(/\.+$/, '');
-    if (domain && !domain.includes('.')) {
-        domain = `${domain}.com`;
+    const rawInput = safeDecodeParam(params.domain).trim();
+    if (isJunkDomainInput(rawInput)) {
+        notFound();
+    }
+    const domain = normalizeDomain(rawInput);
+
+    if (params.domain !== domain) {
+        permanentRedirect(`/valuation/${encodeURIComponent(domain)}/certificate`);
     }
 
     let result: import('@/lib/valuation/engine').ValuationResult | undefined;

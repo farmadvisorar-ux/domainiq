@@ -4,17 +4,15 @@ import Link from 'next/link';
 
 const LIVE_COMPS = [
     { domain: 'insurance.com', price: '$35,600,000', cat: 'Fintech / Mega' },
-    { domain: 'snow.ai', price: '$240,000', cat: '❄️ Winter Tech' },
+    { domain: 'hotels.com', price: '$11,000,000', cat: 'Travel Category' },
     { domain: 'voice.com', price: '$30,000,000', cat: 'Tech' },
-    { domain: 'holiday.com', price: '$950,000', cat: '⛄ Holiday Brand' },
+    { domain: 'prompt.com', price: '$850,000', cat: 'Generative AI' },
     { domain: 'chat.com', price: '$15,500,000', cat: 'AI / Brand' },
-    { domain: 'voodoo.io', price: '$120,000', cat: '🧙 Brandable SaaS' },
+    { domain: 'voodoo.io', price: '$120,000', cat: 'Brandable SaaS' },
     { domain: 'crypto.com', price: '$12,000,000', cat: 'Web3' },
-    { domain: 'santa.com', price: '$650,000', cat: '🎅 Seasonal Flagship' },
+    { domain: 'cloudscale.ai', price: '$42,500', cat: 'Enterprise SaaS' },
     { domain: 'ai.com', price: '$11,000,000', cat: 'AI Category' },
     { domain: 'sky.com', price: '$1,800,000', cat: '3-Letter .com' },
-    { domain: 'prompt.com', price: '$850,000', cat: 'Generative AI' },
-    { domain: 'cloudscale.ai', price: '$42,500', cat: 'Enterprise SaaS' },
     { domain: 'cobalt.com', price: '$38,000', cat: 'Brandable' },
     { domain: 'smartpay.com', price: '$28,000', cat: 'Payment Gateway' },
     { domain: 'apexcapital.com', price: '$25,000', cat: 'Private Equity' },
@@ -24,15 +22,14 @@ export default function MarketTicker() {
     return (
         <div className="relative border-b border-sky-900/50 bg-slate-950 text-slate-300 text-[11px] font-mono overflow-hidden select-none z-30 shadow-sm shadow-sky-950/20">
             <div className="mx-auto max-w-7xl flex items-center h-8 px-4 sm:px-6 lg:px-8">
-                {/* Fixed Label Tag with Winter Wonderland styling */}
+                {/* Fixed Label Tag */}
                 <div className="flex items-center gap-1.5 shrink-0 bg-slate-900/90 text-sky-300 font-bold px-2 py-0.5 rounded border border-sky-500/40 mr-2 sm:mr-3 shadow-sm shadow-sky-500/20">
                     <span className="relative flex h-1.5 w-1.5">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-sky-400"></span>
                     </span>
                     <span className="tracking-widest uppercase flex items-center gap-1">
-                        <span>❄️</span>
-                        <span className="hidden sm:inline">WINTER RADAR</span>
+                        <span className="hidden sm:inline">COMPS RADAR</span>
                         <span className="sm:hidden text-[10px]">RADAR</span>
                     </span>
                 </div>

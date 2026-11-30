@@ -6,7 +6,7 @@ import SedoBanner from '@/components/SedoBanner';
 import CompetitorComparisonTable from '@/components/CompetitorComparisonTable';
 
 export const metadata: Metadata = {
-    title: 'How to Value & Sell a Domain Name for Maximum Profit (2026 Masterclass Guide)',
+    title: 'How to Value & Sell a Domain Name for Maximum Profit (2026 Masterclass Guide) | DomainVoodoo',
     description:
         'The definitive 2026 guide to domain appraisal, pricing, and aftermarket sales. Learn how to sell domains on Afternic, Sedo, and Dan, negotiate 5-figure deals, and close secure escrow transfers.',
     keywords: [

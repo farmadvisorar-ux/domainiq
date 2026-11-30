@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
+import { permanentRedirect, notFound } from 'next/navigation';
 import { performValuation } from '@/lib/valuation-request';
 import { evaluateDomain } from '@/lib/valuation/engine';
-import { normalizeDomain } from '@/lib/domain';
+import { normalizeDomain, isJunkDomainInput, safeDecodeParam } from '@/lib/domain';
 import { formatUsd } from '@/lib/format';
 import LanderInteractiveStudio from '@/components/LanderInteractiveStudio';
 
@@ -14,13 +14,19 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const rawDomain = decodeURIComponent(params.domain || '');
+    const rawDomain = safeDecodeParam(params.domain);
+    if (isJunkDomainInput(rawDomain)) {
+        return {
+            title: 'Domain Not Found | DomainVoodoo',
+            robots: { index: false, follow: false },
+        };
+    }
     const domain = normalizeDomain(rawDomain);
     const canonicalUrl = `https://prstuvw.xyz/valuation/${encodeURIComponent(domain)}`;
     const badgeImageUrl = `https://prstuvw.xyz/api/badge/${encodeURIComponent(domain)}?style=card`;
 
     return {
-        title: `${domain} — Available for Acquisition or Lease-to-Own`,
+        title: `${domain} — Available for Acquisition or Lease-to-Own | DomainVoodoo`,
         description: `Acquire or lease ${domain} with 0% broker markup via Escrow.com. Backed by an independent CVM-4 algorithmic fair market appraisal, trademark clearance, and CAC audit.`,
         alternates: {
             canonical: canonicalUrl,
@@ -49,11 +55,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function DomainLanderPage({ params }: Props) {
-    const rawInput = decodeURIComponent(params.domain || '').trim();
+    const rawInput = safeDecodeParam(params.domain).trim();
+    if (isJunkDomainInput(rawInput)) {
+        notFound();
+    }
     const domain = normalizeDomain(rawInput);
 
     if (params.domain !== domain) {
-        redirect(`/lander/${encodeURIComponent(domain)}`);
+        permanentRedirect(`/lander/${encodeURIComponent(domain)}`);
     }
 
     let result: import('@/lib/valuation/engine').ValuationResult | undefined;
