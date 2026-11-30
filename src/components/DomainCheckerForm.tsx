@@ -74,9 +74,9 @@ export default function DomainCheckerForm({
             <form onSubmit={handleSubmit} className="w-full relative">
                 <div className="relative flex flex-col gap-2.5 sm:flex-row items-center p-1.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 shadow-2xl shadow-sky-950/35 backdrop-blur-xl focus-within:border-sky-400/80 focus-within:ring-4 focus-within:ring-sky-400/20 transition-all duration-300">
                     {/* Left Icon */}
-                    <div className="hidden sm:flex items-center pl-3.5 text-slate-400">
-                        <span className="font-mono text-xs font-bold text-sky-300 flex items-center gap-1.5">
-                            <span>DV &gt;</span>
+                    <div className="hidden sm:flex items-center pl-3.5 text-slate-400 shrink-0">
+                        <span className="font-mono text-xs font-bold text-sky-300 flex items-center gap-1.5 whitespace-nowrap">
+                            DV &gt;
                         </span>
                     </div>
 

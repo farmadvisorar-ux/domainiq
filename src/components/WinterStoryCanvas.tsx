@@ -917,13 +917,12 @@ export default function WinterStoryCanvas() {
 
         let rafId = 0;
         let lastTs = performance.now();
-        let storyElapsed = 4; // Start shortly into Act I so visitors immediately see Snowman painting!
+        let storyElapsed = 10; // Start mid-Act I so aurora, evergreens, and active painting greet visitors immediately
 
         const render = (now: number) => {
             const dt = Math.min(0.05, (now - lastTs) / 1000);
             lastTs = now;
             storyElapsed += dt;
-            const cyclePos = (storyElapsed % CYCLE_SECONDS) / CYCLE_SECONDS; // 0..1 across 96s
             const sec = storyElapsed % CYCLE_SECONDS;
 
             ctx.clearRect(0, 0, width, height);
@@ -932,13 +931,13 @@ export default function WinterStoryCanvas() {
             const cycleFade = sec > 91 ? 1 - (sec - 91) / 5 : sec < 2 ? sec / 2 : 1;
 
             // --- COMPUTE STORY PROGRESS PHASES (4 Quiet Painting Acts) ---
-            const act1Aurora = easeInOut((sec - 1) / 14) * cycleFade;
-            const act1Pines = easeInOut((sec - 3) / 13) * cycleFade;
-            const act1SnowCaps = easeInOut((sec - 9) / 10) * cycleFade;
-            const act2Cottage = easeInOut((sec - 20) / 10) * cycleFade;
-            const act2WarmthAndLights = easeInOut((sec - 26) / 12) * cycleFade;
-            const act3Constellations = easeInOut((sec - 50) / 14) * cycleFade;
-            const act4SleighProgress = sec >= 66 && sec <= 89 ? (sec - 66) / 23 : -1;
+            const act1Aurora = easeInOut((sec - 0) / 10) * cycleFade;
+            const act1Pines = easeInOut((sec - 1) / 9) * cycleFade;
+            const act1SnowCaps = easeInOut((sec - 5) / 7) * cycleFade;
+            const act2Cottage = easeInOut((sec - 12) / 9) * cycleFade;
+            const act2WarmthAndLights = easeInOut((sec - 17) / 9) * cycleFade;
+            const act3Constellations = easeInOut((sec - 36) / 12) * cycleFade;
+            const act4SleighProgress = sec >= 56 && sec <= 84 ? (sec - 56) / 28 : -1;
 
             // Ground Hill Profile Function (gentle snowdrifts across bottom viewport)
             const getHillY = (px: number) => {
@@ -952,10 +951,10 @@ export default function WinterStoryCanvas() {
             // ---------------------------------------------------------
             if (act1Aurora > 0.01) {
                 ctx.save();
-                ctx.globalAlpha = act1Aurora * 0.55;
+                ctx.globalAlpha = act1Aurora * 0.85;
                 const bands = [
-                    { yBase: height * 0.16, amp: 24, col1: 'rgba(45, 212, 191, 0)', col2: 'rgba(45, 212, 191, 0.16)' },
-                    { yBase: height * 0.22, amp: 32, col1: 'rgba(56, 189, 248, 0)', col2: 'rgba(56, 189, 248, 0.13)' },
+                    { yBase: height * 0.16, amp: 24, col1: 'rgba(45, 212, 191, 0)', col2: 'rgba(45, 212, 191, 0.24)' },
+                    { yBase: height * 0.22, amp: 32, col1: 'rgba(56, 189, 248, 0)', col2: 'rgba(56, 189, 248, 0.2)' },
                 ];
                 for (let b = 0; b < bands.length; b++) {
                     const band = bands[b]!;
@@ -1098,7 +1097,7 @@ export default function WinterStoryCanvas() {
             // A) SNOWMAN ARTIST (Left Margin) — actively paints Aurora & Pines in Act I, admires scene afterward
             const smX = width * (width < 640 ? 0.11 : 0.068);
             const smY = getHillY(smX) + 8;
-            const isSmPainting = sec >= 1 && sec <= 22;
+            const isSmPainting = sec >= 0 && sec <= 15;
             const smBrushAngle = isSmPainting
                 ? -0.35 + Math.sin(storyElapsed * 3.1) * 0.45
                 : -0.1 + Math.sin(storyElapsed * 1.1) * 0.08;
@@ -1119,7 +1118,7 @@ export default function WinterStoryCanvas() {
             }
 
             // B) GINGERBREAD ARTISANS (Right Margin) — walk near cottage, raise warm golden brush & lantern in Act II
-            const isGbPainting = sec >= 21 && sec <= 46;
+            const isGbPainting = sec >= 12 && sec <= 34;
             const gbScale = width < 640 ? 0.68 : 0.92;
             const gb1X = width * (width < 640 ? 0.72 : 0.815) + Math.sin(storyElapsed * 0.55) * (isGbPainting ? 14 : 5);
             const gb2X = width * (width < 640 ? 0.91 : 0.945);
@@ -1142,10 +1141,10 @@ export default function WinterStoryCanvas() {
                 );
             }
 
-            // C) REINDEER WANDERER (Trots calmly along valley crest Act III: 44s - 72s, leaving starlight footsteps)
-            const reindeerActive = sec >= 44 && sec <= 72;
+            // C) REINDEER WANDERER (Trots calmly along valley crest Act III: 32s - 60s, leaving starlight footsteps)
+            const reindeerActive = sec >= 32 && sec <= 60;
             if (reindeerActive) {
-                const rp = clamp01((sec - 44) / 28);
+                const rp = clamp01((sec - 32) / 28);
                 const rx = width * (0.14 + rp * 0.64);
                 const ry = getHillY(rx) + 6;
                 // Pauses gracefully near midpoint to gaze upward & spark stars
