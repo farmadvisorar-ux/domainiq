@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import AltHuntBadge from './AltHuntBadge';
 import ListMySaaSBadge from './ListMySaaSBadge';
 import SmolLaunchBadge from './SmolLaunchBadge';
+import SaaSGrowBadge from './SaaSGrowBadge';
 import LogoutButton from './LogoutButton';
 
 interface MobileNavMenuProps {
@@ -268,6 +269,7 @@ export default function MobileNavMenu({ session }: MobileNavMenuProps) {
                                 <AltHuntBadge />
                                 <ListMySaaSBadge />
                                 <SmolLaunchBadge />
+                                <SaaSGrowBadge />
                             </div>
                             <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
                                 <span className="relative flex h-2 w-2">
