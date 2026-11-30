@@ -7,6 +7,7 @@ import AltHuntBadge from './AltHuntBadge';
 import ListMySaaSBadge from './ListMySaaSBadge';
 import SmolLaunchBadge from './SmolLaunchBadge';
 import SaaSGrowBadge from './SaaSGrowBadge';
+import DodoDirectoryBadge from './DodoDirectoryBadge';
 
 export default async function NavBar() {
     const session = await getSession();
@@ -52,6 +53,7 @@ export default async function NavBar() {
                         <ListMySaaSBadge />
                         <SmolLaunchBadge />
                         <SaaSGrowBadge className="hidden 2xl:inline-flex" />
+                        <DodoDirectoryBadge className="hidden 2xl:inline-flex" />
                     </div>
 
                     {/* Desktop Authentication Controls */}

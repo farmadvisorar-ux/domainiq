@@ -7,6 +7,7 @@ import AltHuntBadge from './AltHuntBadge';
 import ListMySaaSBadge from './ListMySaaSBadge';
 import SmolLaunchBadge from './SmolLaunchBadge';
 import SaaSGrowBadge from './SaaSGrowBadge';
+import DodoDirectoryBadge from './DodoDirectoryBadge';
 import LogoutButton from './LogoutButton';
 
 interface MobileNavMenuProps {
@@ -270,6 +271,7 @@ export default function MobileNavMenu({ session }: MobileNavMenuProps) {
                                 <ListMySaaSBadge />
                                 <SmolLaunchBadge />
                                 <SaaSGrowBadge />
+                                <DodoDirectoryBadge />
                             </div>
                             <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
                                 <span className="relative flex h-2 w-2">
