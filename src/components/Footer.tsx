@@ -6,6 +6,7 @@ import ListMySaaSBadge from './ListMySaaSBadge';
 import SmolLaunchBadge from './SmolLaunchBadge';
 import SaaSGrowBadge from './SaaSGrowBadge';
 import DodoDirectoryBadge from './DodoDirectoryBadge';
+import TheMicroSaaSDirBadge from './TheMicroSaaSDirBadge';
 
 const MARKETPLACES = [
     { name: 'Sedo', href: 'https://sedo.com/?language=us&campaignId=336760', blurb: 'Largest international domain marketplace' },
@@ -136,6 +137,7 @@ export default function Footer() {
                     <SmolLaunchBadge />
                     <SaaSGrowBadge />
                     <DodoDirectoryBadge />
+                    <TheMicroSaaSDirBadge />
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
                 <span>© {new Date().getFullYear()} DomainVoodoo Inc. Algorithmic estimates for informational decision intelligence, not guaranteed appraisal warrants.</span>
