@@ -38,6 +38,7 @@ import SmolLaunchBadge from '@/components/SmolLaunchBadge';
 import SaaSGrowBadge from '@/components/SaaSGrowBadge';
 import DodoDirectoryBadge from '@/components/DodoDirectoryBadge';
 import TheMicroSaaSDirBadge from '@/components/TheMicroSaaSDirBadge';
+import RooznaBadge from '@/components/RooznaBadge';
 import CompetitorComparisonTable from '@/components/CompetitorComparisonTable';
 import InteractiveValuationSandbox from '@/components/InteractiveValuationSandbox';
 
@@ -197,6 +198,7 @@ export default function HomePage() {
                     <SaaSGrowBadge />
                     <DodoDirectoryBadge />
                     <TheMicroSaaSDirBadge />
+                    <RooznaBadge />
                 </div>
 
                 <h1 className="mx-auto max-w-4xl text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
