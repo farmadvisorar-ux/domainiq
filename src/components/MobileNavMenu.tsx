@@ -10,6 +10,7 @@ import SaaSGrowBadge from './SaaSGrowBadge';
 import DodoDirectoryBadge from './DodoDirectoryBadge';
 import TheMicroSaaSDirBadge from './TheMicroSaaSDirBadge';
 import RooznaBadge from './RooznaBadge';
+import CurlShipBadge from './CurlShipBadge';
 import LogoutButton from './LogoutButton';
 
 interface MobileNavMenuProps {
@@ -276,6 +277,7 @@ export default function MobileNavMenu({ session }: MobileNavMenuProps) {
                                 <DodoDirectoryBadge />
                                 <TheMicroSaaSDirBadge />
                                 <RooznaBadge />
+                                <CurlShipBadge />
                             </div>
                             <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
                                 <span className="relative flex h-2 w-2">

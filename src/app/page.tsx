@@ -39,6 +39,7 @@ import SaaSGrowBadge from '@/components/SaaSGrowBadge';
 import DodoDirectoryBadge from '@/components/DodoDirectoryBadge';
 import TheMicroSaaSDirBadge from '@/components/TheMicroSaaSDirBadge';
 import RooznaBadge from '@/components/RooznaBadge';
+import CurlShipBadge from '@/components/CurlShipBadge';
 import CompetitorComparisonTable from '@/components/CompetitorComparisonTable';
 import InteractiveValuationSandbox from '@/components/InteractiveValuationSandbox';
 
@@ -191,7 +192,7 @@ export default function HomePage() {
                     <span>CVM-4 Econometric Engine · 100% Free · Live Market Comps</span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <div className="mx-auto max-w-4xl flex flex-wrap items-center justify-center gap-3 pt-1">
                     <AltHuntBadge />
                     <ListMySaaSBadge />
                     <SmolLaunchBadge />
@@ -199,6 +200,7 @@ export default function HomePage() {
                     <DodoDirectoryBadge />
                     <TheMicroSaaSDirBadge />
                     <RooznaBadge />
+                    <CurlShipBadge />
                 </div>
 
                 <h1 className="mx-auto max-w-4xl text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
