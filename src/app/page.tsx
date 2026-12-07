@@ -40,6 +40,7 @@ import DodoDirectoryBadge from '@/components/DodoDirectoryBadge';
 import TheMicroSaaSDirBadge from '@/components/TheMicroSaaSDirBadge';
 import RooznaBadge from '@/components/RooznaBadge';
 import CurlShipBadge from '@/components/CurlShipBadge';
+import TheDevToolsDirBadge from '@/components/TheDevToolsDirBadge';
 import CompetitorComparisonTable from '@/components/CompetitorComparisonTable';
 import InteractiveValuationSandbox from '@/components/InteractiveValuationSandbox';
 
@@ -201,6 +202,7 @@ export default function HomePage() {
                     <TheMicroSaaSDirBadge />
                     <RooznaBadge />
                     <CurlShipBadge />
+                    <TheDevToolsDirBadge />
                 </div>
 
                 <h1 className="mx-auto max-w-4xl text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">

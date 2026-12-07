@@ -11,6 +11,7 @@ import DodoDirectoryBadge from './DodoDirectoryBadge';
 import TheMicroSaaSDirBadge from './TheMicroSaaSDirBadge';
 import RooznaBadge from './RooznaBadge';
 import CurlShipBadge from './CurlShipBadge';
+import TheDevToolsDirBadge from './TheDevToolsDirBadge';
 
 export default async function NavBar() {
     const session = await getSession();
@@ -60,6 +61,7 @@ export default async function NavBar() {
                         <TheMicroSaaSDirBadge className="hidden 2xl:inline-flex" />
                         <RooznaBadge className="hidden 2xl:inline-flex" />
                         <CurlShipBadge className="hidden 2xl:inline-flex" />
+                        <TheDevToolsDirBadge className="hidden 2xl:inline-flex" />
                     </div>
 
                     {/* Desktop Authentication Controls */}
