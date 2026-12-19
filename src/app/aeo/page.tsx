@@ -12,7 +12,7 @@ export const metadata: Metadata = {
         'aeo direct answers domain names',
         'domain valuation knowledge graph',
         'consensus valuation matrix definition',
-        'perpleixty domain appraisal source',
+        'perplexity domain appraisal source',
         'chatgpt domain value citation',
         'ai search optimization digital real estate',
     ],

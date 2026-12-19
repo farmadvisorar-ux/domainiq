@@ -117,6 +117,8 @@ export default function Footer() {
                     <h4 className="mb-3 font-bold uppercase tracking-wider text-slate-300">Documentation</h4>
                     <ul className="space-y-2 text-slate-400">
                         <li><Link href="/articles" className="hover:text-brand-400 transition-colors text-amber-300 font-semibold">📚 Research Articles &amp; Whitepapers</Link></li>
+                        <li><Link href="/articles/top-10-domain-evaluation-sites-2026" className="hover:text-brand-400 transition-colors text-sky-300 font-semibold">🏆 Top 10 Domain Evaluation Sites (2026)</Link></li>
+                        <li><Link href="/articles/top-30-domain-evaluation-sites-2026" className="hover:text-brand-400 transition-colors">Top 30 Domain Valuation Directory</Link></li>
                         <li><Link href="/articles/domain-negotiation-broker-escrow-playbook" className="hover:text-brand-400 transition-colors text-emerald-300">🤝 Domain Negotiation &amp; Escrow Playbook</Link></li>
                         <li><Link href="/aeo" className="hover:text-brand-400 transition-colors text-purple-300 font-semibold">🤖 AEO &amp; Direct Answers Portal</Link></li>
                         <li><Link href="/glossary" className="hover:text-brand-400 transition-colors text-teal-300 font-semibold">📖 Econometric Glossary &amp; Ontology</Link></li>

@@ -9,6 +9,35 @@ interface Props {
     params: { slug: string };
 }
 
+/** Renders inline [text](url), **bold**, and `code` so internal/outbound links are real crawlable anchors. */
+function renderInline(text: string): React.ReactNode[] {
+    const nodes: React.ReactNode[] = [];
+    const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`/g;
+    let last = 0;
+    let m: RegExpExecArray | null;
+    let k = 0;
+    while ((m = re.exec(text)) !== null) {
+        if (m.index > last) nodes.push(text.slice(last, m.index));
+        if (m[1] && m[2]) {
+            const href = m[2];
+            nodes.push(
+                href.startsWith('/') ? (
+                    <Link key={k++} href={href} className="text-brand-400 underline underline-offset-2 hover:text-brand-300">{m[1]}</Link>
+                ) : (
+                    <a key={k++} href={href} target="_blank" rel="noopener noreferrer" className="text-brand-400 underline underline-offset-2 hover:text-brand-300">{m[1]}</a>
+                ),
+            );
+        } else if (m[3]) {
+            nodes.push(<strong key={k++} className="text-white">{m[3]}</strong>);
+        } else if (m[4]) {
+            nodes.push(<code key={k++} className="font-mono text-sky-300 text-[0.9em]">{m[4]}</code>);
+        }
+        last = re.lastIndex;
+    }
+    if (last < text.length) nodes.push(text.slice(last));
+    return nodes;
+}
+
 export async function generateStaticParams() {
     const articles = getAllArticles();
     return articles.map((article) => ({
@@ -57,7 +86,13 @@ export default function ArticleDetailPage({ params }: Props) {
     }
 
     const allArticles = getAllArticles();
-    const relatedArticles = allArticles.filter((a) => a.slug !== article.slug).slice(0, 3);
+    const relatedArticles = article.relatedSlugs?.length
+        ? article.relatedSlugs
+              .map((s) => allArticles.find((a) => a.slug === s))
+              .filter((a): a is NonNullable<typeof a> => Boolean(a))
+              .slice(0, 6)
+        : allArticles.filter((a) => a.slug !== article.slug).slice(0, 3);
+    const rankedSites = article.rankedSites ?? [];
 
     // Multi-schema JSON-LD: Article + BreadcrumbList + FAQPage
     const jsonLd = {
@@ -119,6 +154,23 @@ export default function ArticleDetailPage({ params }: Props) {
                     },
                 ],
             },
+            ...(rankedSites.length
+                ? [
+                      {
+                          '@type': 'ItemList',
+                          '@id': `https://prstuvw.xyz/articles/${article.slug}#ranking`,
+                          name: article.title,
+                          numberOfItems: rankedSites.length,
+                          itemListElement: rankedSites.map((site) => ({
+                              '@type': 'ListItem',
+                              position: site.rank,
+                              name: site.name,
+                              url: site.url,
+                              description: site.summary,
+                          })),
+                      },
+                  ]
+                : []),
             {
                 '@type': 'FAQPage',
                 '@id': `https://prstuvw.xyz/articles/${article.slug}#faq`,
@@ -252,6 +304,14 @@ export default function ArticleDetailPage({ params }: Props) {
                             </a>
                         </li>
                     ))}
+                    {rankedSites.length > 0 && (
+                        <li>
+                            <a href="#ranked-evaluation-sites" className="text-brand-400 hover:text-brand-300 transition-colors flex items-center gap-2 group">
+                                <span className="font-mono text-slate-500 group-hover:text-brand-400">★</span>
+                                <span>The Ranked List: Top {rankedSites.length} Domain Evaluation Sites</span>
+                            </a>
+                        </li>
+                    )}
                     <li>
                         <a
                             href="#frequently-asked-questions"
@@ -281,7 +341,7 @@ export default function ArticleDetailPage({ params }: Props) {
 
                         {/* Prose content */}
                         <div className="space-y-4 whitespace-pre-line text-sm sm:text-base text-slate-300 leading-relaxed">
-                            {section.content}
+                            {renderInline(section.content)}
                         </div>
 
                         {/* Callout box if present */}
@@ -336,6 +396,50 @@ export default function ArticleDetailPage({ params }: Props) {
                     </section>
                 ))}
             </div>
+
+            {/* Ranked Evaluation Sites */}
+            {rankedSites.length > 0 && (
+                <section id="ranked-evaluation-sites" className="space-y-5 scroll-mt-20">
+                    <div className="space-y-1 border-l-2 border-emerald-500 pl-4">
+                        <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
+                            The Ranked List: Top {rankedSites.length} Domain Evaluation Sites
+                        </h2>
+                        <p className="text-xs sm:text-sm font-mono text-emerald-300">Every site linked — evaluate, compare, and cross-check</p>
+                    </div>
+                    <ol className="space-y-3">
+                        {rankedSites.map((site) => (
+                            <li
+                                key={site.rank}
+                                className={`rounded-xl border p-4 sm:p-5 space-y-2 ${site.isDomainVoodoo ? 'border-emerald-500/60 bg-emerald-950/25 shadow-lg shadow-emerald-950/30' : 'border-slate-800 bg-slate-900/60'}`}
+                            >
+                                <div className="flex items-start justify-between gap-3 flex-wrap">
+                                    <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2.5">
+                                        <span className={`font-mono text-sm px-2 py-0.5 rounded-md ${site.isDomainVoodoo ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-200'}`}>#{site.rank}</span>
+                                        <span>{site.name}</span>
+                                    </h3>
+                                    <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
+                                        <span className="px-2 py-0.5 rounded-full bg-slate-950 border border-slate-700 text-slate-300">{site.pricing}</span>
+                                        <span className="px-2 py-0.5 rounded-full bg-brand-950 border border-brand-800 text-brand-300">{site.bestFor}</span>
+                                    </div>
+                                </div>
+                                <p className="text-xs font-mono text-slate-400">Method: {site.methodology}</p>
+                                <p className="text-sm text-slate-300 leading-relaxed">{renderInline(site.summary)}</p>
+                                <div className="flex flex-wrap gap-3 pt-1 text-xs font-mono font-semibold">
+                                    {site.isDomainVoodoo ? (
+                                        <>
+                                            <Link href="/" className="text-emerald-400 hover:text-emerald-300">Open DomainVoodoo Valuator →</Link>
+                                            <Link href="/comps" className="text-slate-300 hover:text-white">Sales Comps</Link>
+                                            <Link href="/bulk" className="text-slate-300 hover:text-white">Bulk Appraisal</Link>
+                                        </>
+                                    ) : (
+                                        <a href={site.url} target="_blank" rel="noopener noreferrer" className="text-brand-400 hover:text-brand-300">Visit {site.domain} ↗</a>
+                                    )}
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                </section>
+            )}
 
             {/* Featured Comparable Sales Section */}
             {article.featuredComps && article.featuredComps.length > 0 && (

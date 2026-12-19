@@ -15,6 +15,22 @@ export const metadata: Metadata = {
     },
     description:
         'Instant, transparent domain appraisals powered by 14.8M+ verified sales comps, multi-channel pricing matrices, and automated UDRP due diligence.',
+    openGraph: {
+        type: 'website',
+        siteName: 'DomainVoodoo',
+        images: [
+            {
+                url: '/api/badge/domainvoodoo.com?style=card',
+                width: 1200,
+                height: 630,
+                alt: 'DomainVoodoo — Institutional-Grade Domain Valuation Engine',
+            },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        images: ['/api/badge/domainvoodoo.com?style=card'],
+    },
     icons: {
         icon: [
             { url: '/favicon.svg', type: 'image/svg+xml' },

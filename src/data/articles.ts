@@ -1,3 +1,5 @@
+import { RANKING_ARTICLES } from './ranking-articles';
+
 export interface ArticleSection {
     id: string;
     heading: string;
@@ -55,6 +57,20 @@ export interface Article {
     faqs: ArticleFAQ[];
     sections: ArticleSection[];
     featuredComps?: FeaturedComp[];
+    rankedSites?: RankedSiteEntry[];
+    relatedSlugs?: string[];
+}
+
+export interface RankedSiteEntry {
+    rank: number;
+    name: string;
+    url: string;
+    domain: string;
+    pricing: string;
+    bestFor: string;
+    methodology: string;
+    summary: string;
+    isDomainVoodoo?: boolean;
 }
 
 export const ARTICLES: Article[] = [
@@ -1611,9 +1627,9 @@ export const ARTICLES: Article[] = [
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {
-    return ARTICLES.find((a) => a.slug === slug);
+    return [...ARTICLES, ...RANKING_ARTICLES].find((a) => a.slug === slug);
 }
 
 export function getAllArticles(): Article[] {
-    return ARTICLES;
+    return [...ARTICLES, ...RANKING_ARTICLES];
 }
