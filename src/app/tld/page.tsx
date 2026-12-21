@@ -25,14 +25,31 @@ export const metadata: Metadata = {
             'Extension-specific pricing guides, verified comps, and liquidity multipliers across all major top-level domains.',
         type: 'website',
         url: 'https://prstuvw.xyz/tld',
+        images: [{ url: '/api/badge/domainvoodoo.com?style=card', width: 1200, height: 630, alt: 'DomainVoodoo TLD Valuation Directory' }],
     },
 };
 
 export default function TldDirectoryPage() {
     const tlds = getAllTlds();
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Top-Level Domain (TLD) Valuation & Investment Directory (2026)',
+        url: 'https://prstuvw.xyz/tld',
+        mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: tlds.map((t, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: `${t.label} Domain Valuation Guide`,
+                url: `https://prstuvw.xyz/tld/${t.extension}`,
+            })),
+        },
+    };
 
     return (
         <div className="space-y-12">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             {/* Header Hero */}
             <div className="text-center max-w-4xl mx-auto space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wide bg-brand-950/80 text-brand-300 border border-brand-800/80">

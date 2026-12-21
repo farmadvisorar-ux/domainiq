@@ -27,6 +27,7 @@ export const metadata: Metadata = {
             'Peer-reviewed domain valuation benchmarks, econometric pricing formulas, and secondary liquidity playbooks.',
         type: 'website',
         url: 'https://prstuvw.xyz/articles',
+        images: [{ url: '/api/badge/domainvoodoo.com?style=card', width: 1200, height: 630, alt: 'DomainVoodoo Research Library' }],
     },
 };
 

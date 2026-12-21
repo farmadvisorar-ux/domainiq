@@ -13,7 +13,18 @@ export const metadata: Metadata = {
         description: 'Zero paywalls, no credit cards. Instant access to institutional domain appraisal tools.',
         url: 'https://prstuvw.xyz/pricing',
         type: 'website',
+        images: [{ url: '/api/badge/domainvoodoo.com?style=card', width: 1200, height: 630, alt: 'DomainVoodoo Pricing' }],
     },
+};
+
+const PRICING_JSON_LD = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'DomainVoodoo',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: 'https://prstuvw.xyz',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
 
 const PLANS = [
@@ -36,6 +47,7 @@ const PLANS = [
 export default function PricingPage() {
     return (
         <div className="mx-auto max-w-2xl space-y-8 text-center">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PRICING_JSON_LD) }} />
             <div>
                 <h1 className="text-3xl font-bold">Simple pricing: free</h1>
                 <p className="mt-2 text-slate-500">

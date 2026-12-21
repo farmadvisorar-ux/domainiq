@@ -16,6 +16,7 @@ export default function WhoisTechnicalRadar({ domain, tld, age }: Props) {
               year: 'numeric',
               month: 'short',
               day: 'numeric',
+              timeZone: 'UTC',
           })
         : null;
 

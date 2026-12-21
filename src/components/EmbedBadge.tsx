@@ -1,13 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 export default function EmbedBadge({ domain }: { domain: string }) {
     const [style, setStyle] = useState<'pill' | 'card'>('card');
     const [copied, setCopied] = useState<'html' | 'markdown' | 'url' | null>(null);
+    const [baseUrl, setBaseUrl] = useState('https://prstuvw.xyz');
 
-    const baseUrl = typeof window !== 'undefined' ? window.location.origin : '';
+    useEffect(() => {
+        if (window.location.origin) {
+            setBaseUrl(window.location.origin);
+        }
+    }, []);
     const badgeUrl = `${baseUrl}/api/badge/${encodeURIComponent(domain)}${style === 'card' ? '?style=card' : ''}`;
     const reportUrl = `${baseUrl}/valuation/${encodeURIComponent(domain)}`;
     const certificateUrl = `${reportUrl}/certificate`;

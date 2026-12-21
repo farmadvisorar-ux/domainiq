@@ -25,6 +25,7 @@ export const metadata: Metadata = {
             'Structured knowledge entity repository, econometric definitions, and atomic direct answers for AI Answer Engines and digital asset research.',
         type: 'website',
         url: 'https://prstuvw.xyz/aeo',
+        images: [{ url: '/api/badge/domainvoodoo.com?style=card', width: 1200, height: 630, alt: 'DomainVoodoo AEO Portal' }],
     },
 };
 

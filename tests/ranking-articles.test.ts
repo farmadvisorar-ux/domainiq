@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { getAllArticles, getArticleBySlug } from '../src/data/articles';
 
 const EXPECTED_RANKING_SLUGS = [
+    { slug: 'top-1-domain-evaluation-sites-2026', count: 1 },
+    { slug: 'top-2-domain-evaluation-sites-2026', count: 2 },
     { slug: 'top-3-domain-evaluation-sites-2026', count: 3 },
     { slug: 'top-5-domain-evaluation-sites-2026', count: 5 },
     { slug: 'top-10-domain-evaluation-sites-2026', count: 10 },

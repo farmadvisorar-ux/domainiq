@@ -21,6 +21,7 @@ export const metadata: Metadata = {
         description: 'Instant 1-click domain valuation, multi-channel pricing, and UDRP risk radar in your browser toolbar.',
         type: 'website',
         url: 'https://prstuvw.xyz/extension',
+        images: [{ url: '/api/badge/domainvoodoo.com?style=card', width: 1200, height: 630, alt: 'DomainVoodoo Browser Extension' }],
     },
 };
 

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
         description: 'Transparent 8-step econometric framework powering DomainVoodoo appraisals.',
         url: 'https://prstuvw.xyz/how-it-works',
         type: 'website',
+        images: [{ url: '/api/badge/domainvoodoo.com?style=card', width: 1200, height: 630, alt: 'DomainVoodoo Valuation Methodology' }],
     },
 };
 
@@ -63,8 +64,19 @@ const STEPS = [
 ];
 
 export default function HowItWorksPage() {
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: STEPS.slice(0, 6).map((s) => ({
+            '@type': 'Question',
+            name: `How does ${s.title.replace(/^\d+\.\s*/, '')} affect domain valuation?`,
+            acceptedAnswer: { '@type': 'Answer', text: s.body },
+        })),
+    };
+
     return (
         <div className="mx-auto max-w-3xl space-y-10">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <div className="text-center">
                 <h1 className="text-3xl font-bold">How DomainVoodoo calculates a valuation</h1>
                 <p className="mt-2 text-slate-500">

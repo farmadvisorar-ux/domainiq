@@ -70,11 +70,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             publishedTime: article.publishDate,
             authors: [article.author.name],
             siteName: 'DomainVoodoo',
+            images: [
+                {
+                    url: '/api/badge/domainvoodoo.com?style=card',
+                    width: 1200,
+                    height: 630,
+                    alt: article.title,
+                },
+            ],
         },
         twitter: {
             card: 'summary_large_image',
             title: article.title,
             description: article.metaDescription,
+            images: ['/api/badge/domainvoodoo.com?style=card'],
         },
     };
 }
