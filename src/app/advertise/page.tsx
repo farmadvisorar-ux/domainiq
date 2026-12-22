@@ -431,7 +431,7 @@ function AdvertiseForm() {
                     No immediate credit card charge. Our team verifies your creative and provides payment checkout via Escrow, Stripe, or Wire.
                 </p>
                 <p className="text-slate-400">
-                    Questions or custom enterprise sponsorship? Call us at <a href="tel:903-690-5969" className="text-brand-400 font-bold hover:underline">903-690-5969</a> or email <a href="mailto:support@domainvoodoo.com" className="text-brand-400 hover:underline">support@domainvoodoo.com</a>.
+                    Questions or custom enterprise sponsorship? Email <a href="mailto:support@domainvoodoo.com" className="text-brand-400 hover:underline">support@domainvoodoo.com</a>.
                 </p>
             </div>
         </form>

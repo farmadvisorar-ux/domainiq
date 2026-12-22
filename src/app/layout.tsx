@@ -105,15 +105,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                                     name: 'DomainVoodoo',
                                     url: 'https://prstuvw.xyz',
                                     logo: 'https://prstuvw.xyz/icon.svg',
-                                    telephone: '+1-903-690-5969',
-                                    contactPoint: [
-                                        {
-                                            '@type': 'ContactPoint',
-                                            telephone: '+1-903-690-5969',
-                                            contactType: 'customer support',
-                                            availableLanguage: 'en',
-                                        },
-                                    ],
                                 },
                             ],
                         }),

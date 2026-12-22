@@ -84,11 +84,9 @@ export default function ExtensionSupportPage() {
             name: 'DomainVoodoo Inc.',
             url: 'https://prstuvw.xyz',
             email: 'support@domainvoodoo.com',
-            telephone: '+1-903-690-5969',
             contactPoint: {
                 '@type': 'ContactPoint',
                 contactType: 'technical support',
-                telephone: '+1-903-690-5969',
                 email: 'support@domainvoodoo.com',
                 availableLanguage: ['English'],
             },
@@ -237,21 +235,11 @@ export default function ExtensionSupportPage() {
             {/* Direct Contact Channels & Service Level Agreement */}
             <div className="card p-6 sm:p-8 space-y-4 border-slate-800 bg-slate-900/70">
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                    <span>📞</span>
+                    <span>✉️</span>
                     <span>Direct Developer Contact &amp; Escalation Channels</span>
                 </h3>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-                    <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                        <div className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
-                            Direct Phone Inquiries
-                        </div>
-                        <a href="tel:903-690-5969" className="text-brand-400 font-mono text-sm hover:underline block font-bold">
-                            903-690-5969
-                        </a>
-                        <div className="text-slate-500 text-[11px]">Phone support &amp; inquiries</div>
-                    </div>
-
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                     <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
                         <div className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
                             Primary Support Email
