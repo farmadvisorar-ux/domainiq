@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CYCLE_SECONDS, INITIAL_STORY_OFFSET_SEC, evaluateTimeline } from '../src/theme-engine';
+import {
+    CYCLE_SECONDS,
+    INITIAL_STORY_OFFSET_SEC,
+    evaluateTimeline,
+    SHOW_DURATION_SEC,
+    MISFIRES,
+    buildShowSchedule,
+} from '../src/theme-engine';
 
 test('Winter Theme Engine covers at least 5 full minutes across 10 acts without dead frames', () => {
     assert(CYCLE_SECONDS >= 300, `Expected cycle >= 300s, got ${CYCLE_SECONDS}`);
@@ -51,4 +58,13 @@ test('Winter Theme Engine covers at least 5 full minutes across 10 acts without 
     assert(init.auroraIntensity > 0.4);
     assert(init.forestGrow > 0.5);
     assert(init.veils.iceCathedral > 0.7);
+});
+
+test('Fireworks Show runs 3.5 minutes (210s) with dense shells and comedic ground misfires', () => {
+    assert.equal(SHOW_DURATION_SEC, 210);
+    const schedule = buildShowSchedule();
+    assert(schedule.length >= 90, `Expected >= 90 scheduled shells, got ${schedule.length}`);
+    assert(schedule.every((s) => s.timeSec >= 0 && s.timeSec < SHOW_DURATION_SEC), 'All shells within 210s');
+    assert.equal(MISFIRES.length, 6, 'Expected 6 comedic ground misfires across the 3.5-minute show');
+    assert(MISFIRES.every((m) => m.startSec >= 0 && m.startSec + m.durationSec < SHOW_DURATION_SEC));
 });
